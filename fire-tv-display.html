@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fire TV Display</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .session-code {
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+        }
+        
+        .status {
+            color: #4ade80;
+            font-size: 24px;
+        }
+        
+        .message-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+        }
+        
+        .message {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-width: 90%;
+            max-height: 80%;
+            overflow-y: auto;
+        }
+        
+        .message-text {
+            font-size: 48px;
+            line-height: 1.6;
+            color: #1f2937;
+            word-wrap: break-word;
+        }
+        
+        .no-message {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 36px;
+            text-align: center;
+        }
+        
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 40px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="session-code">Session: <span id="sessionId">----</span></div>
+        <div class="status" id="status">Connecting...</div>
+    </div>
+    
+    <div class="message-container">
+        <div class="message" id="messageBox">
+            <div class="no-message">Waiting for message...</div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        Enter the session code on the input page to start sending messages
+    </div>
+
+    <script>
+        let sessionId = '';
+        let pollInterval;
+        
+        async function initSession() {
+            try {
+                // Generate a simple 4-digit session ID
+                sessionId = Math.floor(1000 + Math.random() * 9000).toString();
+                document.getElementById('sessionId').textContent = sessionId;
+                
+                // Initialize session in storage
+                await window.storage.set(`session:${sessionId}`, JSON.stringify({
+                    message: '',
+                    timestamp: Date.now()
+                }), true);
+                
+                document.getElementById('status').textContent = 'Ready';
+                startPolling();
+            } catch (error) {
+                console.error('Error initializing session:', error);
+                document.getElementById('status').textContent = 'Error';
+                document.getElementById('status').style.color = '#ef4444';
+            }
+        }
+        
+        function startPolling() {
+            pollInterval = setInterval(async () => {
+                try {
+                    const result = await window.storage.get(`session:${sessionId}`, true);
+                    if (result && result.value) {
+                        const data = JSON.parse(result.value);
+                        if (data.message) {
+                            displayMessage(data.message);
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error polling for messages:', error);
+                }
+            }, 500); // Poll every 500ms
+        }
+        
+        function displayMessage(text) {
+            const messageBox = document.getElementById('messageBox');
+            messageBox.innerHTML = `<div class="message-text">${escapeHtml(text)}</div>`;
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // Initialize on load
+        window.addEventListener('load', initSession);
+        
+        // Cleanup on unload
+        window.addEventListener('beforeunload', () => {
+            if (pollInterval) {
+                clearInterval(pollInterval);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Message to Fire TV</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #1f2937;
+            margin-bottom: 30px;
+            font-size: 28px;
+            text-align: center;
+        }
+        
+        .session-input {
+            margin-bottom: 30px;
+        }
+        
+        label {
+            display: block;
+            color: #4b5563;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 18px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .connect-btn {
+            width: 100%;
+            padding: 14px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .connect-btn:hover {
+            background: #5568d3;
+        }
+        
+        .connect-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+        
+        .message-section {
+            display: none;
+        }
+        
+        .message-section.active {
+            display: block;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 16px;
+            font-size: 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            resize: vertical;
+            min-height: 200px;
+            font-family: Arial, sans-serif;
+            transition: border-color 0.3s;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .char-count {
+            text-align: right;
+            color: #6b7280;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+        
+        .send-btn {
+            width: 100%;
+            padding: 14px;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        
+        .send-btn:hover {
+            background: #059669;
+        }
+        
+        .status {
+            text-align: center;
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        
+        .status.success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .connected-info {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📺 Send Message to Fire TV</h1>
+        
+        <div class="session-input" id="sessionInput">
+            <label for="sessionCode">Enter Session Code from Fire TV:</label>
+            <input type="text" id="sessionCode" placeholder="e.g., 1234" maxlength="4" pattern="[0-9]*" inputmode="numeric">
+            <button class="connect-btn" onclick="connect()">Connect</button>
+        </div>
+        
+        <div class="message-section" id="messageSection">
+            <div class="connected-info">
+                Connected to session: <span id="connectedSession"></span>
+            </div>
+            
+            <label for="messageInput">Type your message:</label>
+            <textarea id="messageInput" placeholder="Type the message you want to display on the TV..."></textarea>
+            <div class="char-count"><span id="charCount">0</span> characters</div>
+            
+            <button class="send-btn" onclick="sendMessage()">Send to TV</button>
+            
+            <div class="status" id="status" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentSessionId = '';
+        
+        // Auto-format session code input
+        document.getElementById('sessionCode').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+        
+        // Character counter
+        document.getElementById('messageInput').addEventListener('input', function() {
+            document.getElementById('charCount').textContent = this.value.length;
+        });
+        
+        async function connect() {
+            const sessionCode = document.getElementById('sessionCode').value.trim();
+            
+            if (sessionCode.length !== 4) {
+                showStatus('Please enter a 4-digit session code', 'error');
+                return;
+            }
+            
+            try {
+                // Try to get the session to verify it exists
+                const result = await window.storage.get(`session:${sessionCode}`, true);
+                
+                if (result && result.value) {
+                    currentSessionId = sessionCode;
+                    document.getElementById('sessionInput').style.display = 'none';
+                    document.getElementById('messageSection').classList.add('active');
+                    document.getElementById('connectedSession').textContent = sessionCode;
+                    document.getElementById('messageInput').focus();
+                } else {
+                    showStatus('Session not found. Please check the code on your Fire TV.', 'error');
+                }
+            } catch (error) {
+                showStatus('Session not found. Please check the code on your Fire TV.', 'error');
+            }
+        }
+        
+        async function sendMessage() {
+            const message = document.getElementById('messageInput').value.trim();
+            
+            if (!message) {
+                showStatus('Please enter a message', 'error');
+                return;
+            }
+            
+            try {
+                await window.storage.set(`session:${currentSessionId}`, JSON.stringify({
+                    message: message,
+                    timestamp: Date.now()
+                }), true);
+                
+                showStatus('Message sent successfully!', 'success');
+            } catch (error) {
+                console.error('Error sending message:', error);
+                showStatus('Error sending message. Please try again.', 'error');
+            }
+        }
+        
+        function showStatus(message, type) {
+            const statusEl = document.getElementById('status');
+            statusEl.textContent = message;
+            statusEl.className = `status ${type}`;
+            statusEl.style.display = 'block';
+            
+            setTimeout(() => {
+                statusEl.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Allow Enter key to connect
+        document.getElementById('sessionCode').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                connect();
+            }
+        });
+    </script>
+</body>
+</html>
