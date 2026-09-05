@@ -1,0 +1,377 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F4388552C4E7559C50E56EDA /* BackseatDriverApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7B1219F70E0FBA6620480BD /* BackseatDriverApp.swift */; };
+		BB3FD8BB2EECCC5087B4DD24 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14ED2C9CBF32F753E75FD8F8 /* ContentView.swift */; };
+		683FD7BF4B850461168337F6 /* MonitoringView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DB1EC6F60E54CB52CA50A3D /* MonitoringView.swift */; };
+		0A1CF5F5944F63FEF859CFBA /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AEB4E30BE10D07960FAE58C /* SettingsView.swift */; };
+		0F82EF4DC504DF86CAC471C9 /* ThresholdSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36E497745B042873B43BD21A /* ThresholdSettings.swift */; };
+		A9D44870FD66A1F5098AA860 /* DrivingEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61EB73E43BBDB47785EC9F85 /* DrivingEvent.swift */; };
+		5BC9DD440D422B5B8F22E647 /* DrivingAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01BA2F6E7C4DF9B62C90C6C1 /* DrivingAnalyzer.swift */; };
+		C526F5756E36A64BB8A68AED /* MotionMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F99C7E500B3F03BCB34346 /* MotionMonitor.swift */; };
+		FEE22AF558785AF56D211EA2 /* SpeechAnnouncer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99E1B9E5B7F4FCC666EEAFFE /* SpeechAnnouncer.swift */; };
+		AE1CA3C016E008302ADE28C2 /* PhraseLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 625DE3728BA6F79ADBB4B245 /* PhraseLibrary.swift */; };
+		CDC5D3DC34E7C5651EC96F8C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 66981C3F8377DE82561A6BE4 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A890E9A8071B3E4AF53E7A7A /* BackseatDriver.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BackseatDriver.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E7B1219F70E0FBA6620480BD /* BackseatDriverApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackseatDriverApp.swift; sourceTree = "<group>"; };
+		14ED2C9CBF32F753E75FD8F8 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		4DB1EC6F60E54CB52CA50A3D /* MonitoringView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitoringView.swift; sourceTree = "<group>"; };
+		3AEB4E30BE10D07960FAE58C /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		36E497745B042873B43BD21A /* ThresholdSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThresholdSettings.swift; sourceTree = "<group>"; };
+		61EB73E43BBDB47785EC9F85 /* DrivingEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrivingEvent.swift; sourceTree = "<group>"; };
+		01BA2F6E7C4DF9B62C90C6C1 /* DrivingAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrivingAnalyzer.swift; sourceTree = "<group>"; };
+		32F99C7E500B3F03BCB34346 /* MotionMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionMonitor.swift; sourceTree = "<group>"; };
+		99E1B9E5B7F4FCC666EEAFFE /* SpeechAnnouncer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechAnnouncer.swift; sourceTree = "<group>"; };
+		625DE3728BA6F79ADBB4B245 /* PhraseLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhraseLibrary.swift; sourceTree = "<group>"; };
+		66981C3F8377DE82561A6BE4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4EEE20D9B8F8D22A8B052767 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8277D6BA81892F1DA45C2FF2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		69DD8A72DA3F835F2F008D3F = {
+			isa = PBXGroup;
+			children = (
+				55B55A48B7B63C827136B305 /* BackseatDriver */,
+				9CC3177002570DA3A0E954FC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9CC3177002570DA3A0E954FC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A890E9A8071B3E4AF53E7A7A /* BackseatDriver.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		55B55A48B7B63C827136B305 /* BackseatDriver */ = {
+			isa = PBXGroup;
+			children = (
+				E7B1219F70E0FBA6620480BD /* BackseatDriverApp.swift */,
+				14ED2C9CBF32F753E75FD8F8 /* ContentView.swift */,
+				FA25BCA571612C9320C1D753 /* Models */,
+				316F75A732756E1A13C2E4F9 /* Services */,
+				54662D509AEC90DDE3BBAAE1 /* Views */,
+				66981C3F8377DE82561A6BE4 /* Assets.xcassets */,
+				4EEE20D9B8F8D22A8B052767 /* Info.plist */,
+			);
+			path = BackseatDriver;
+			sourceTree = "<group>";
+		};
+		FA25BCA571612C9320C1D753 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				36E497745B042873B43BD21A /* ThresholdSettings.swift */,
+				61EB73E43BBDB47785EC9F85 /* DrivingEvent.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		316F75A732756E1A13C2E4F9 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				01BA2F6E7C4DF9B62C90C6C1 /* DrivingAnalyzer.swift */,
+				32F99C7E500B3F03BCB34346 /* MotionMonitor.swift */,
+				99E1B9E5B7F4FCC666EEAFFE /* SpeechAnnouncer.swift */,
+				625DE3728BA6F79ADBB4B245 /* PhraseLibrary.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		54662D509AEC90DDE3BBAAE1 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				4DB1EC6F60E54CB52CA50A3D /* MonitoringView.swift */,
+				3AEB4E30BE10D07960FAE58C /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		21AAC7673C6C4B4D837449F4 /* BackseatDriver */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 064F19FDE5DA1840EA3ECBB1 /* Build configuration list for PBXNativeTarget "BackseatDriver" */;
+			buildPhases = (
+				F6D8D1CEFF8054B2B78C5608 /* Sources */,
+				8277D6BA81892F1DA45C2FF2 /* Frameworks */,
+				4BC255621CB042CB99142930 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BackseatDriver;
+			productName = BackseatDriver;
+			productReference = A890E9A8071B3E4AF53E7A7A /* BackseatDriver.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C9B0C14FE1D568665561BB1F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1530;
+				LastUpgradeCheck = 1530;
+				TargetAttributes = {
+					21AAC7673C6C4B4D837449F4 = {
+						CreatedOnToolsVersion = 15.3;
+					};
+				};
+			};
+			buildConfigurationList = A1E8A70071A9C345AA3FD8D3 /* Build configuration list for PBXProject "BackseatDriver" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 69DD8A72DA3F835F2F008D3F;
+			productRefGroup = 9CC3177002570DA3A0E954FC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				21AAC7673C6C4B4D837449F4 /* BackseatDriver */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4BC255621CB042CB99142930 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CDC5D3DC34E7C5651EC96F8C /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F6D8D1CEFF8054B2B78C5608 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F4388552C4E7559C50E56EDA /* BackseatDriverApp.swift in Sources */,
+				BB3FD8BB2EECCC5087B4DD24 /* ContentView.swift in Sources */,
+				683FD7BF4B850461168337F6 /* MonitoringView.swift in Sources */,
+				0A1CF5F5944F63FEF859CFBA /* SettingsView.swift in Sources */,
+				0F82EF4DC504DF86CAC471C9 /* ThresholdSettings.swift in Sources */,
+				A9D44870FD66A1F5098AA860 /* DrivingEvent.swift in Sources */,
+				5BC9DD440D422B5B8F22E647 /* DrivingAnalyzer.swift in Sources */,
+				C526F5756E36A64BB8A68AED /* MotionMonitor.swift in Sources */,
+				FEE22AF558785AF56D211EA2 /* SpeechAnnouncer.swift in Sources */,
+				AE1CA3C016E008302ADE28C2 /* PhraseLibrary.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		67B9084DF2168D014B8F313E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		9008ABBE91F91FA88FDC3E98 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		27EF5151FEE3D80C33B98325 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = BackseatDriver/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.backseatdriver.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3CF06485A1F86A5706526B76 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = BackseatDriver/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.backseatdriver.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1E8A70071A9C345AA3FD8D3 /* Build configuration list for PBXProject "BackseatDriver" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				67B9084DF2168D014B8F313E /* Debug */,
+				9008ABBE91F91FA88FDC3E98 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		064F19FDE5DA1840EA3ECBB1 /* Build configuration list for PBXNativeTarget "BackseatDriver" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				27EF5151FEE3D80C33B98325 /* Debug */,
+				3CF06485A1F86A5706526B76 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C9B0C14FE1D568665561BB1F /* Project object */;
+}
